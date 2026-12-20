@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNS &amp; WHOIS Information Gathering Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 6 10v13c0 11 7.5 19 18 22 10.5-3 18-11 18-22V10z" fill="none" stroke="#00ff9d" stroke-width="2.5"/>
+        <circle cx="24" cy="22" r="8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+        <path d="M16 22h16M24 14c-4 4-4 12 0 16M24 14c4 4 4 12 0 16" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+      </svg>
+      <div>
+        <h1>DNS &amp; WHOIS Information Gathering Tool</h1>
+        <p>A passive OSINT tool that collects the public DNS records and WHOIS registration data of a domain.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="search glass">
+      <label for="domain">Target domain</label>
+      <div class="row">
+        <input id="domain" type="text" placeholder="example.com" autocomplete="off" spellcheck="false" autofocus>
+        <button id="searchBtn" class="btn primary">Gather information</button>
+      </div>
+      <p class="hint">Only public DNS and WHOIS data is queried. Use it on domains you are allowed to research.</p>
+      <div id="error" class="alert" role="alert" hidden></div>
+    </section>
+
+    <div id="loader" class="loader" hidden><span></span><span></span><span></span><p>Querying DNS servers and WHOIS registry…</p></div>
+
+    <section id="results" hidden>
+      <div class="bar">
+        <h2 id="target"></h2>
+        <button id="exportBtn" class="btn">Export report (.txt)</button>
+      </div>
+
+      <h3 class="sec">DNS records</h3>
+      <div id="dnsGrid" class="grid"></div>
+
+      <h3 class="sec">WHOIS information</h3>
+      <div id="whoisCard" class="glass"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>DNS &amp; WHOIS Information Gathering Tool · B.Tech ECE (Cyber Security) mini project</p>
+    <p>Built with Flask, dnspython and python-whois. Collects public information only, for education and authorised research.</p>
+  </footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
